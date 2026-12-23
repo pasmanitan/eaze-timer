@@ -1,74 +1,78 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta name="description" content="the greatest timer on the planet" />
-    <meta name="theme-color" content="#000000" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000" />
     <meta name="color-scheme" content="dark" />
-    <title>eaze</title>
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="./assets/favicon/apple-touch-icon.png"
-    />
-    <link rel="icon" href="./assets/favicon/favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./assets/favicon/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="./assets/favicon/favicon-16x16.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="./assets/favicon/android-chrome-192x192.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="512x512"
-      href="./assets/favicon/android-chrome-512x512.png"
-    />
-    <link rel="manifest" href="./assets/site.webmanifest" />
-    <audio
-      id="jingle"
-      src="./assets/audio/jingle.wav"
-      preload="auto"
-      loop
-    ></audio>
-    <link rel="stylesheet" href="./index.css" />
-    <script defer src="./index.js"></script>
+    <title>timer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="index.css" />
   </head>
   <body>
-    <main>
-      <div class="container">
-        <form id="form">
-          <div class="labelContainer">
-            <span id="timerLabel">eaze timer</span>
-            <span id="resetElement">[r]eset</span>
-          </div>
-          <label id="hidden_label" for="timer"></label>
+    <main class="app">
+      <section class="tasks-section">
+        <ul class="tasks" id="taskList"></ul>
+        <form id="addForm">
           <input
-            name="timer"
+            class="add-input"
+            id="newTask"
+            type="text"
+            placeholder="+ add a task"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Add a task"
+            maxlength="200"
+            enterkeyhint="done"
+          />
+        </form>
+      </section>
+      <section class="stage">
+        <form id="timerForm">
+          <input
+            class="clock"
             id="timer"
+            name="timer"
+            type="text"
             pattern="[0-9:]*"
             placeholder="00:00:00"
             maxlength="8"
             autocomplete="off"
-            dir="rtl"
+            spellcheck="false"
+            aria-label="Timer duration"
+            enterkeyhint="go"
           />
         </form>
-      </div>
+        <div class="timer-controls" id="timerControls" hidden>
+          <button class="link" id="pauseTimer" type="button">pause</button>
+          <button class="link" id="resetTimer" type="button">reset</button>
+        </div>
+        <p class="resting" id="resting" hidden></p>
+      </section>
+      <section class="log">
+        <div class="head">
+          <div class="log-meta">
+            <button
+              class="link"
+              id="copyLog"
+              type="button"
+              title="copy session log to clipboard"
+              hidden
+            >
+              copy
+            </button>
+            <button class="link" id="clearLog" type="button" hidden>
+              clear
+            </button>
+          </div>
+        </div>
+        <ul class="log-list" id="logList"></ul>
+        <p class="log-empty" id="logEmpty">nothing logged yet.</p>
+      </section>
     </main>
-    <footer></footer>
+    <script src="index.js"></script>
   </body>
 </html>

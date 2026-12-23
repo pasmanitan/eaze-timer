@@ -1,75 +1,520 @@
+:root {
+  --b: #000;
+  --i: #e9e6de;
+  --m: #8f8a80;
+  --f: #605c54;
+  --a: #eee;
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: #000;
   box-sizing: border-box;
 }
 
 html {
-  color: #fff;
-  margin: 0;
-  font-size: clamp(1.5rem, -1rem + 6.4vw, 2.5rem);
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
 }
 
-html::-webkit-scrollbar {
-  display: none;
-}
-
-.container {
-  display: flex;
-  min-height: 100dvh;
-  align-items: center;
-  align-content: center;
-  justify-content: center;
-}
-
-#timer {
-  margin: 0 auto;
-  font-size: 3em;
-  width: 4.2em;
-  background-color: transparent;
-  color: white;
-  border: 0;
-  outline: none;
-  text-align: center;
-}
-
-#timerLabel,
-#resetElement {
-  cursor: pointer;
-  text-align: center;
-  color: #8a8a8a;
-  font-family: monospace;
-}
-
-#jingle,
-#hidden_label,
-#resetElement {
-  display: none;
-}
-
-#form {
-  display: flex;
-  flex-flow: column wrap;
-}
-
-.labelContainer {
-  display: flex;
-  justify-content: center;
-  column-gap: 0.4in;
-}
-
-.made {
-  line-height: 32px;
-  letter-spacing: -0.08em;
+body {
   margin: 0;
-  font-weight: 700;
-  text-align: center;
-  font-family: "Trebuchet MS", Helvetica, sans-serif;
-  font-size: 1.3em;
+  background: var(--b);
+  color: var(--i);
+  font:
+    30px/1.5 ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: 0 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input {
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.25fr;
+  gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+  padding: clamp(56px, 11vh, 104px) 6% 72px 12.5%;
+}
+
+.app > section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.link,
+.log-meta,
+.log-when {
+  font-size: 13px;
+  color: var(--f);
+}
+
+.link:hover {
+  color: var(--i);
+}
+
+.log-meta {
+  display: flex;
+  gap: 10px;
+}
+
+.log-empty,
+.resting {
+  margin: 0;
+  padding-top: 2px;
+  color: var(--f);
+}
+
+.stage form {
+  margin: 0 0 10px;
+}
+
+.add-input,
+.clock {
+  width: 100%;
+  border: 0;
+  background: 0 0;
+}
+
+.clock {
+  padding-left: 0;
+  caret-color: var(--a);
+  font-family: inherit;
+  font-size: clamp(3.5rem, 5.6vw, 5rem);
+  font-weight: 200;
+  line-height: 1.05;
+  height: 1.05em;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock::placeholder {
+  color: var(--f);
+}
+
+.clock:focus,
+.add-input:focus {
+  outline: 0;
+}
+
+.clock.paused {
+  color: var(--m);
+  text-decoration: line-through;
+}
+
+.check,
+.x {
+  flex: none;
+  line-height: 1;
+  color: var(--f);
+  opacity: 0;
+}
+
+.check {
+  position: relative;
+  font-size: 30px;
+}
+
+.check::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+}
+
+.check:focus-visible,
+.task:hover .check {
+  opacity: 1;
+}
+
+.check:hover {
+  color: var(--i);
+}
+
+.log-list,
+.tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.log-list {
+  margin-top: 6px;
+}
+
+.tasks {
+  margin-bottom: 6px;
+}
+
+.tasks:empty {
+  margin: 0;
+}
+
+.log-entry,
+.task {
+  align-items: baseline;
+}
+
+.task {
+  display: flex;
+  gap: 8px;
+  color: var(--m);
+}
+
+.task.current,
+.task:hover {
+  color: var(--i);
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  color: #3a3833;
+}
+
+.dot::before {
+  content: "•";
+}
+
+.task.current .dot {
+  color: var(--a);
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.x {
+  font-size: 35px;
+}
+
+.log-entry:hover .x,
+.task:hover .x,
+.x:focus-visible {
+  opacity: 1;
+}
+
+.x:hover {
+  color: var(--a);
+}
+
+.add-input {
+  padding: 2px 0;
+  color: var(--i);
+}
+
+.add-input::placeholder {
+  color: var(--f);
+}
+
+.add-input:focus::placeholder {
+  color: var(--m);
+}
+
+.log-entry {
+  display: flex;
+  gap: 0.4em;
+  align-items: baseline;
+}
+
+.log-task {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  font-size: 1em;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+.log-duration {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--m);
+}
+
+.log-duration,
+.log-when {
+  white-space: nowrap;
+}
+
+.log-when {
+  min-width: 0;
+  text-align: right;
+  font-size: 14px;
+}
+
+.log-entry .x {
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
+  font-size: 24px;
+}
+
+/* touch controls for the timer (hidden on keyboard-driven desktop) */
+.timer-controls {
+  display: none;
+  gap: 22px;
+  margin-top: 4px;
+}
+
+.timer-controls .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 15px;
+  color: var(--m);
+}
+
+.timer-controls .link:active {
+  color: var(--i);
+}
+
+/* align first rows of tasks and log with the clock */
+@media (min-width: 1021px) {
+  .head {
+    line-height: 1;
+  }
+
+  .log-list {
+    margin-top: 4.5px;
+  }
+
+  .log-empty {
+    padding-top: 0;
+  }
+}
+
+@media (hover: none) and (min-width: 1021px) {
+  .timer-controls:not([hidden]) {
+    display: flex;
+  }
+}
+
+/* stacked layout: tablet portrait + phones */
+@media (max-width: 1020px) {
+  body {
+    font-size: clamp(19px, 16px + 0.9vw, 25px);
+    line-height: 1.45;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(28px, 5.5vh, 44px);
+    width: 100%;
+    max-width: 640px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: max(32px, env(safe-area-inset-top))
+      max(clamp(22px, 5vw, 44px), env(safe-area-inset-right))
+      calc(48px + env(safe-area-inset-bottom))
+      max(clamp(22px, 5vw, 44px), env(safe-area-inset-left));
+  }
+
+  /* tasks: comfortable rows and always-visible 44px tap targets */
+  .tasks {
+    margin-bottom: 0;
+  }
+
+  .task {
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 2px 0;
+    line-height: 1.35;
+  }
+
+  .dot {
+    width: auto;
+  }
+
+  .check,
+  .x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    opacity: 1;
+    color: var(--f);
+  }
+
+  .check {
+    position: static;
+    font-size: 22px;
+  }
+
+  .check::after {
+    content: none;
+  }
+
+  .x {
+    font-size: 26px;
+    margin-right: -8px;
+  }
+
+  .link:active,
+  .check:active,
+  .x:active {
+    color: var(--i);
+  }
+
+  .add-input {
+    min-height: 48px;
+    padding: 8px 0 6px;
+    color: var(--i);
+  }
+
+  .add-input::placeholder {
+    color: #7a756c;
+  }
+
+  .add-input:focus::placeholder {
+    color: var(--m);
+  }
+
+  /* stage */
+  .stage form {
+    margin: 0 0 8px;
+  }
+
+  .clock {
+    font-size: clamp(3.25rem, 21vw, 6rem);
+    line-height: 1.05;
+    height: 1.05em;
+    padding: 0;
+  }
+
+  .resting,
+  .log-empty {
+    padding-top: 4px;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--m);
+  }
+
+  .timer-controls {
+    display: flex;
+  }
+
+  /* log */
+  .log .head {
+    align-items: center;
+    line-height: 1;
+  }
+
+  .log .head::before {
+    content: "log";
+    margin-right: auto;
+    font-size: 14px;
+    color: var(--f);
+  }
+
+  .log-meta {
+    gap: 0;
+    margin-right: -10px;
+  }
+
+  .log-meta .link {
+    color: var(--m);
+  }
+
+  .log-meta .link:active {
+    color: var(--i);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .log-list {
+    margin-top: 0;
+  }
+
+  .log-entry {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "task task x"
+      "duration . when";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 0;
+    padding: 6px 0;
+  }
+
+  .log-task {
+    grid-area: task;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 1em;
+    line-height: 1.35;
+    opacity: 0.9;
+  }
+
+  .log-duration {
+    grid-area: duration;
+    font-size: 14px;
+  }
+
+  .log-when {
+    grid-area: when;
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .log-entry .x {
+    grid-area: x;
+    justify-self: end;
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px -8px 0;
+    font-size: 24px;
+  }
 }
