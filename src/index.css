@@ -217,6 +217,7 @@ button:focus-visible {
 .task-text {
   flex: 1;
   overflow-wrap: anywhere;
+  text-align: left;
 }
 
 .x {
@@ -360,6 +361,12 @@ button:focus-visible {
     min-height: 48px;
     padding: 2px 0;
     line-height: 1.35;
+  }
+
+  .task-text {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .dot {
