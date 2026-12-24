@@ -1,8 +1,14 @@
 // Offline shell for eaze-timer: precache the app (html/css/js/favicon)
 // and serve stale-while-revalidate so deploys refresh in the background.
 // Bump CACHE when the shell changes to force a clean reinstall.
-const CACHE = "eaze-timer-v1";
-const CORE = [".", "./index.html", "./index.css", "./index.js", "./favicon.svg"];
+const CACHE = "eaze-timer-v2";
+const CORE = [
+  ".",
+  "./index.html",
+  "./index.css",
+  "./index.js",
+  "./favicon.svg",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -18,7 +24,9 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+        Promise.all(
+          keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)),
+        ),
       )
       .then(() => self.clients.claim()),
   );
@@ -54,7 +62,9 @@ self.addEventListener("fetch", (event) => {
         return await network;
       } catch {
         if (request.mode === "navigate") {
-          const shell = await cache.match("./index.html", { ignoreSearch: true });
+          const shell = await cache.match("./index.html", {
+            ignoreSearch: true,
+          });
           if (shell) return shell;
         }
         return Response.error();

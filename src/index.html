@@ -25,7 +25,7 @@
             class="add-input"
             id="newTask"
             type="text"
-            placeholder="+ add a task"
+            placeholder="+ add a task."
             autocomplete="off"
             spellcheck="false"
             aria-label="Add a task"
@@ -33,6 +33,11 @@
             enterkeyhint="done"
           />
         </form>
+        <p class="hints">
+          <span>[a] focus add task</span> · <span>cmd + x remove active</span> ·
+          <span>cmd + c check active</span> ·
+          <span>cmd + k unfocus add task</span>
+        </p>
       </section>
       <section class="stage">
         <form id="timerForm">
@@ -55,6 +60,10 @@
           <button class="link" id="resetTimer" type="button">reset</button>
         </div>
         <p class="resting" id="resting" hidden></p>
+        <p class="hints">
+          <span>[r] reset timer</span> · <span>[f] focus timer</span> ·
+          <span>[t] pause/resume</span>
+        </p>
       </section>
       <section class="log">
         <div class="head">
